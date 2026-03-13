@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	
+	<title>Analyzer Report Plain</title>
+	<style type="text/css">
+		
+
+		@page {
+			size: A4;
+			margin: 0;
+		}
+
+		@media print {
+			div.page-number {
+				opacity: 1 !important;
+			}
+		}
+
+		div.page-number {
+			opacity: 0;
+		}
+
+
+
+
+		@font-face {
+            font-family: 'NotoSansDevanagari';
+            src: url('classpath:/fonts/NotoSansDevanagari-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'NotoSansDevanagari';
+            src: url('classpath:/fonts/NotoSansDevanagari-Bold.ttf') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        body, .hindi-text {
+            font-family: NotoSansDevanagari, Arial, sans-serif;;
+            font-feature-settings: "akhn", "nukt";
+        }
+
+     
+        @page { size: A4; margin: 0; }
+
+		/* Specific class for Hindi text */
+		.hindi-text {
+			font-family: 'NotoSansDevanagari', 'Arial-Unicode-MS', 'mangal', sans-serif !important;
+			font-size: inherit;
+			line-height: inherit;
+			font-feature-settings: "akhn", "nukt";
+		}
+		
+		
+		.watermark {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 500px;
+			height: 500px;
+			opacity: 0.008 !important;
+			z-index: -1;
+			text-align: center;
+			pointer-events: none;
+			user-select: none;
+		}
+
+
+
+		.watermark-img {
+			width: 100%;
+			height: auto;
+			filter: grayscale(100%) brightness(120%);
+		}
+
+		.content {
+			position: relative;
+			z-index: 1;
+		}
+		
+	</style>
+</head>
+
+<body>
+	
+	<div class="watermark">
+		<img class="watermark-img" th:src="${watermarkLogo}" alt="AIIMS Watermark" />
+	</div>
+	
+	<div class="content" style="width:750px;">
+		<table width="100%" border="0" cellpadding="2" cellspacing="0" bgcolor="#FFFFFF">
+			<!-- Dynamic Header Section -->
+			<tr>
+				<td height="20" align="center" colspan="2">
+					<table width="100%" cellpadding="3" align="center" bgcolor="#000000">
+						<tr >
+							<!-- Left Logo -->
+							<td width="100px" align="left" valign="middle" style="background-color:#FFFFFF;">
+								<span th:if="${logoScr != null and logoScr != ''}">
+									<img width="100" height="100" th:src="${logoScr}" alt="Logo" />
+								</span>
+							</td>
+							
+							<td align="center" valign="middle" style="background-color:#FFFFFF;">
+								
+								<div th:each="line : ${header1Lines}" th:if="${line != null}" class="hindi-text"
+									style="letter-spacing:1px; line-height:20px; font-weight:bold;" th:text="${line}">
+								</div>
+
+								<div th:each="line : ${header2Lines}" th:if="${line != null}" class="hindi-text"
+									style="letter-spacing:1px; line-height:20px; font-weight:bold;" th:text="${line}">
+								</div>
+
+								<div th:each="line : ${header3Lines}" th:if="${line != null}" class="hindi-text"
+									style="letter-spacing:1px; line-height:20px; font-weight:bold;" th:text="${line}">
+								</div>
+							</td>
+							
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr >
+				<td align="center" height="20" colspan="2" valign="middle">
+					<div style="border-top:1px solid #000000;">&#160;</div>
+				</td>
+			</tr>
+			<!-- Patient Info Section -->
+			<tr>
+				<td colspan="2">
+					<table width="100%" border="0" align="left" cellpadding="3" cellspacing="0" bordercolor="#FFFFFF"
+						bgcolor="#FFFFFF">
+						<tr bgcolor="#FFFFFF">
+							<td nowrap="nowrap" align="left" style="font-size:0.8em;"><strong>UHID: </strong></td>
+							<td align="left" style="font-size:0.8em;" th:text="${uhid}"></td>
+							<td align="left" style="font-size:0.8em;"><strong>Reg Date : </strong></td>
+							<td align="left" style="font-size:0.8em;" th:text="${regDate}"></td>
+						</tr>
+						<tr bgcolor="#FFFFFF">
+							<td align="left" style="font-size:1em;"><strong>Patient Name : </strong></td>
+							<td align="left" style="font-size:1em;font-weight:bold;" colspan="2" th:text="${patName}">
+							</td>
+							<td align="left" style=""></td>
+						</tr>
+						<tr bgcolor="#FFFFFF">
+							<td align="left" style="font-size:0.8em;"><strong>Sex :</strong></td>
+							<td align="left" style="font-size:0.8em;" th:text="${patSex }"></td>
+							<td align="left" style="font-size:0.8em;"><strong>Age : </strong></td>
+							<td align="left" style="font-size:0.8em;" th:text="${patAge }"></td>
+						</tr>
+						<tr bgcolor="#FFFFFF">
+							<td align="left" style="font-size:0.8em;"><strong>Department : </strong></td>
+							<td align="left" style="font-size:0.8em;" th:text="${deptName}"></td>
+							<td align="left" style="font-size:0.8em;"><strong>Unit Name : </strong></td>
+							<td align="left" style="font-size:0.8em;" th:text="${txtUnit}"></td>
+						</tr>
+						<tr bgcolor="#FFFFFF">
+							<td align="left" style="font-size:0.8em;"><strong>Unit Incharge : </strong></td>
+							<td align="left" style="font-size:0.8em;" th:text="${txtUnitInc}"></td>
+							<td align="left" width="25%" style="font-size:0.8em;"><strong>Sample Collection
+									Date:</strong></td>
+							<td align="left" style="font-size:0.8em;" th:text="${collectionDate}"></td>
+						</tr>
+						<tr bgcolor="#FFFFFF">
+							<td align="left" style="font-size:0.8em;font-weight: bold;">Lab Name: </td>
+							<td align="left" style="font-size:0.8em;" th:text="${labName}"></td>
+							<td align="left" style="font-size:0.8em;"><strong>Sample Received Date :</strong></td>
+							<td align="left" style="font-size:0.8em;" th:text="${sampleReceiveTime}"></td>
+						</tr>
+						<tr bgcolor="#FFFFFF">
+							<td align="left" width="25%" style="font-size:0.8em; font-weight: bold;">Lab Sub Centre:
+							</td>
+							<td align="left" style="font-size:0.8em;" th:text="${labCentreName}"></td>
+							<td align="left" style="font-size:0.8em;"></td>
+							<td align="left" style="font-size:0.8em;"></td>
+						</tr>
+						<tr bgcolor="#FFFFFF">
+							<td align="left" style="font-size:0.8em; font-weight: bold;">Dept / IRCH No:</td>
+							<td align="left" style="font-size:0.8em;" th:text="${fdeptNo}"></td>
+							<td align="left" width="25%" style="font-size:0.8em; font-weight: bold;">Recommended By:
+							</td>
+							<td align="left" style="font-size:0.8em;" th:text="${rDoc}"></td>
+						</tr>
+						<tr bgcolor="#FFFFFF">
+							<td align="left" style="font-size:0.8em; font-weight: bold;">Lab Reference No:</td>
+							<td align="left" style="font-size:0.8em;" colspan="3" th:text="${labReferenceNo}"></td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr bgcolor="#FFFFFF">
+				<td height="30" class="text14" style="border-top:1px solid #000000;">
+					<strong>
+						Sample Details : <span th:text="${sampleDetailsStr}"></span>&#160;
+						<span th:text="${specimen}"></span>&#160;/&#160;Report Date:&#160;
+						<span th:text="${verificationTime}"></span>
+					</strong>
+				</td>
+			</tr>
+			<!-- Test Results Section -->
+			<tr>
+				<td align="center" valign="middle" colspan="2" style="font-size: 14px;">
+					<span th:utext="${labResultStr}"></span>
+				</td>
+			</tr>
+			<!-- Authorized/Verified By Section -->
+			<tr>
+				<td align="center" valign="middle" colspan="2" style="font-size: 14px;">
+					<div style="float:left; font-weight:bold;margin-top:30px;"><u>Authorized Signatory</u></div>
+					<div style="float:right;font-weight:bold; margin-top:30px;"><u>Verified/Reviewed</u></div>
+				</td>
+			</tr>
+			<tr>
+				<td align="center" valign="middle" colspan="2" style="font-size: 14px;">
+					<div style="float:left; font-weight:bold;" th:text="${authorisedSignatory}"></div>
+					<div style="float:right;font-weight:bold;" th:text="${verifiedByName}"></div>
+				</td>
+			</tr>
+			<!-- Interpretation Sections: Add using Thymeleaf conditions as per your testId and subTestId variables -->
+			<tr th:if="${testId} == 301 and ${subTestId} == 230">
+				<td align="left" valign="middle" colspan="2" style="font-size: 14px;">
+					<!-- Interpretation for SARS-CoV-2 antibodies -->
+					<ul>
+						<li>Non-Reactive: &lt;1.0 Index (Negative for SARS-CoV-2 antibodies).</li>
+						<li>Reactive: ≥ 1.0 Index (Positive for SARS-CoV-2 antibodies).</li>
+					</ul>
+					<strong>Principle:</strong> Detection of SARS-CoV-2 total antibody (IgG and IgM) using
+					chemiluminescent immunoassay (CLIA) in serum.<br /><br />
+					<ul>
+						<li>Test results should be interpreted in conjunction with clinical observations, patient
+							history and other laboratory findings.</li>
+						<li><strong>Reactive test</strong> result does not exclude past or present infection by other
+							coronaviruses such as SARS-CoV-1, MERS-CoV, HKU1, 229E, NL63, or OC43. Cross-reactivity from
+							pre-existing antibodies can also cause reactive test results.</li>
+						<li><strong>Non-Reactive test</strong> result does not exclude the possibility of early
+							(pre-seroconversion) phase of illness or decline in titres over time, in elderly and
+							immunosuppressed patients.</li>
+					</ul>
+				</td>
+			</tr>
+			<!-- Add other testId/subTestId blocks as needed, using th:if for each case -->
+			<tr>
+				<td align="left" valign="middle" colspan="2" style="font-size: 14px;">
+					<br /><br />
+					<span th:utext="${disclaimerDescStr}"></span>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" valign="middle" colspan="2" style="font-size: 14px;">
+					<br /><br />
+					This is an electronically generated report, authorized signature is not required. The test reports
+					have been authenticated. Partial reproduction of the report is not permitted.
+				</td>
+			</tr>
+			<tr>
+				<td align="center" colspan="2">
+					<br /><br />
+					**************END OF THE REPORT**************
+				</td>
+			</tr>
+		</table>
+	</div>
+</body>
+
+</html>

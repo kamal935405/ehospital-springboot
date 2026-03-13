@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Hospital Receipt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .hospital-name {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        .dept-no {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .patient-info {
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            
+            background-color: transparent; 
+        }
+        .footer {
+            margin-top: 20px;
+            border-top: 1px solid #000;
+            padding-top: 10px;
+        }
+        .signature {
+            float: right;
+            margin-top: 30px;
+        }
+        .divider {
+            border-top: 1px dashed #000;
+            margin: 10px 0;
+        }
+        
+        .watermark {
+			position: absolute;
+			top: 90%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 500px;
+			height: 500px;
+			opacity: 0.008 !important;
+			z-index: -1;
+			pointer-events: none;
+		}
+
+		.watermark img {
+			width: 100%;
+			height: auto;
+			filter: grayscale(100%) brightness(120%);
+		}
+    </style>
+</head>
+<body>
+	
+	<div class="watermark">
+		<img th:src="${watermarkLogo}" alt="AIIMS Watermark" />
+	</div>
+	
+    <div class="header">
+    <!-- Centered bold heading -->
+    <div class="receipt-title" style="text-align: center; font-weight: bold; margin-bottom: 25px; font-size: 20px;">
+        [Duplicate] Hospital Receipt
+    </div>
+    
+    <!-- Left-aligned hospital name -->
+    <div class="hospital-name" style="font-weight: bold; text-align: left; margin-bottom: 5px;" 
+         th:text="${hospitalName}">[Hospital Name]</div>
+    
+    <!-- Left-aligned details in bold -->
+    <div style="text-align: left; font-weight: bold;">
+        <div class="dept-no" th:text="'Dept No: ' + ${deptNo}" 
+             style="margin-bottom: 3px;"></div>
+        <div th:text="${accounts}">ACCOUNTS: BETTAG/DRESS</div>
+        
+    </div>
+     <div style="text-align: right; font-weight: bold; margin-top: -40px; margin-right: 12px;">
+		 <div th:text="'Receipt Date: ' + ${receiptDate}"></div>
+     </div>
+    
+   
+</div>
+
+    <div class="patient-info">
+        <div th:text="${patientName} + ' - Age ' + ${patientAge}"></div>
+       <!-- <div th:text="${patientDetails}"></div>-->
+    </div>
+    
+     <div class="barcode-section" style="margin-top: 15px; display: flex; align-items: center; gap: 15px;">
+    <!-- Barcode Image -->
+    <div style="flex: 0 0 auto;">
+        <img th:src="${barcodeImage}" 
+             alt="Receipt Barcode" 
+             style="height: 25px; width: auto;"/>
+    </div>
+    
+    <!-- Barcode Text -->
+    <div style="flex: 1; font-size: 0.9em;">
+        <div th:text="${barcodeText}"></div>
+    </div>
+</div>
+
+    <div class="divider"></div>
+
+    <h3>General</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Sl No.</th>
+                <th>Service Name</th>
+                <th>Quantity</th>
+                <th>Rate</th>
+                <th>GST</th>
+                <th>Net Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item, iter : ${items}">
+                <td th:text="${iter.index + 1}"></td>
+                <td th:text="${item.serviceName}"></td>
+                <td th:text="${item.quantity}"></td>
+                <td th:text="${item.rate}"></td>
+                <td th:text="${item.gst}"></td>
+                <td th:text="${item.netAmount}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div th:text="'Printed on ' + ${printDate}">Printed on 18 Jul 2025 13:18:44 PM</div>
+
+    <div class="divider"></div>
+
+    <div class="footer">
+        <div th:if="${posInfo}" th:text="${posInfo}"><strong>POS</strong><br>Order: 16-41752672482767 ngetiranski-TA</div>
+     
+        <div th:text="'GST: ' + ${totalGst}">GST: 0.00</div>
+        <div th:text="'Total: ' + ${totalAmount} + ' (Including GST)'">Total: 15.00 (Including GST)</div>
+        <div th:text="${amountInWords}">Rupees Fifteen Only</div>
+        
+        <div class="signature" th:text="${signature}">MR ARUN SAIDU</div>
+    </div>
+</body>
+</html>

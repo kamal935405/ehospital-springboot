@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Face Sheet AIIMS</title>
+
+	<style>
+		body {
+			font-family: Verdana;
+			font-size: 12px;	
+		}
+
+		.title {
+			font-size: 18px;
+			font-weight: bold;
+			text-align: center;
+		}
+
+		.subtitle {
+			font-size: 14px;
+			font-weight: bold;
+			text-align: center;
+		}
+
+		.label {
+			font-weight: bold;
+			white-space: nowrap;
+		}
+
+		.value {
+			padding-left: 4px;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		td {
+			padding: 4px;
+			vertical-align: top;
+		}
+
+		.section {
+			margin-top: 6px;
+		}
+
+		.center {
+			text-align: center;
+		}
+
+		.right {
+			text-align: right;
+		}
+
+
+		.watermark {
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			z-index: -1;
+			/* keep it behind content */
+			opacity: 0.15;
+			/* watermark effect */
+			text-align: center;
+		}
+
+		.watermark-img {
+			width: 500px;
+			/* adjust as needed */
+			height: auto;
+		}
+
+		.content {
+			position: relative;
+			z-index: 1;
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="watermark">
+		<img class="watermark-img" th:src="${watermarkLogo}" alt="AIIMS Watermark" />
+	</div>
+
+	<!-- BARCODE -->
+
+
+	<div class="content">
+		<table>
+			<tr>
+				<td class="right">
+					<img th:src="${barcodeImage}" width="140" height="50" />
+				</td>
+			</tr>
+		</table>
+
+		<!-- CALL CENTER -->
+		<div class="title"><u>CALL CENTER NO: 40401010</u></div>
+
+		<!-- HEADER -->
+		<table>
+			<tr>
+				<td colspan="4">
+					<table width="100%">
+						<tr>
+							<td width="25%" rowspan="4"><img width="100" height="100" th:src="${aiimsLogo}" /></td>
+							<td width="50%" align="center" class="subtitle" th:text="${data.adm_counter}"></td>
+							<td width="25%" rowspan="4" align="right"><img width="90" height="100"
+									th:src="${aiimsLogo}" />
+							</td>
+						</tr>
+						<tr>
+							<td align="center" class="subtitle">ALL INDIA INSTITUTE OF MEDICAL SCIENCES</td>
+						</tr>
+						<tr>
+							<td align="center" class="subtitle">ANSARI NAGAR, NEW DELHI-29</td>
+						</tr>
+						<tr>
+							<td align="center" class="subtitle">( ADMISSION AND DISCHARGE RECORD )</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+
+		<br />
+
+		<div class="title">
+			UHID NO: <span th:text="${data.pat_reg_no}"></span>
+		</div>
+
+		<!-- BASIC INFO -->
+		<table class="section">
+			<tr>
+				<td colspan="4">
+					<hr />
+				</td>
+			</tr>
+			<tr>
+				<td><span class="label">INDOOR NO:</span> <span th:text="${data.pat_adm_id_by_group}"></span></td>
+				<td colspan="3"><span class="label">Admission Type:</span> <span
+						th:text="${data.pat_admission_type}"></span></td>
+			</tr>
+
+			<tr>
+				<td><span class="label">Admission Category:</span> <span th:text="${data.pat_billing_type}"></span></td>
+				<td><span class="label">Receipt No:</span> <span th:text="${data.pat_receipt_no}"></span></td>
+				<td><span class="label">Amount:</span> <span th:text="${data.pat_receipt_amt}"></span></td>
+				<td></td>
+			</tr>
+
+			<tr>
+				<td><span class="label">Department:</span> <span th:text="${data.adm_dept_name}"></span></td>
+				<td>
+					<span class="label">Ward/Bed:</span>
+					<span th:text="${data.pat_ward_name}"></span> /
+					<span th:text="${data.bedno}"></span>
+				</td>
+				<td colspan="2">
+					<span class="label">MLC/NMLC:</span>
+					<span th:text="${data.pat_is_mlc == 'Y' ? 'MLC ' + data.pat_mlc_no : 'NON-MLC'}"></span>
+				</td>
+			</tr>
+		</table>
+
+		<!-- PATIENT DETAILS -->
+		<table class="section">
+			<tr>
+				<td colspan="4">
+					<hr />
+				</td>
+			</tr>
+			<tr>
+				<td><span class="label">Name:</span> <span th:text="${data.pat_name}"></span></td>
+				<td><span class="label">Age:</span> <span th:text="${data.pat_age}"></span></td>
+				<td><span class="label">Sex:</span> <span th:text="${data.pat_sex}"></span></td>
+				<td><span class="label" th:text="${data.pat_s_d_of + ' ' + data.pat_s_d_of_detial}"></span></td>
+			</tr>
+
+			<tr>
+				<td><span class="label">Marital Status:</span> <span th:text="${data.pat_marital_status}"></span></td>
+				<td><span class="label">Occupation:</span> <span th:text="${data.pat_occupation}"></span></td>
+				<td colspan="2"><span class="label">Religion:</span> <span th:text="${data.pat_religion}"></span></td>
+			</tr>
+		</table>
+
+		<!-- ADDRESS -->
+		<table class="section">
+			<tr>
+				<td colspan="4">
+					<hr />
+				</td>
+			</tr>
+			<tr>
+				<td width="15%" class="label">Permanent Address:</td>
+				<td width="35%" th:text="${data.pat_address_part1 + ' ' + data.pat_address_part2}"></td>
+
+				<td width="15%" class="label">Local Address:</td>
+				<td width="35%" th:text="${data.pat_present_address_part1 + ' ' + data.pat_present_address_part2}"></td>
+			</tr>
+		</table>
+
+		<!-- CONTACT -->
+		<table class="section">
+			<tr>
+				<td colspan="4">
+					<hr />
+				</td>
+			</tr>
+			<tr>
+				<td><span class="label">Telephone:</span> <span th:text="${data.pat_home_ph}"></span></td>
+				<td><span class="label">Mobile:</span> <span th:text="${data.pat_mob_no}"></span></td>
+
+			</tr>
+			<tr>
+				<td><span class="label">Email:</span> <span th:text="${data.pat_email}"></span></td>
+				<td><span class="label">CGHS/EHS No:</span> <span th:text="${data.pat_cghs_no}"></span></td>
+			</tr>
+		</table>
+
+		<!-- UNIT -->
+		<table class="section">
+			<tr>
+				<td colspan="4">
+					<hr />
+				</td>
+			</tr>
+			<tr>
+				<td><span class="label">Unit:</span> <span th:text="${data.adm_unit_name}"></span></td>
+				<td><span class="label">Unit Head:</span> <span th:text="${data.unit_incharge}"></span></td>
+				<td colspan="2"><span class="label">Consultant:</span> <span
+						th:text="${data.recommended_by_name}"></span>
+				</td>
+			</tr>
+
+			<tr>
+				<td><span class="label">Admission Date:</span> <span
+						th:text="${data.adm_date + ' ' + data.adm_time}"></span></td>
+				<td></td>
+				<td colspan="2"><span class="label">Discharge Date:</span> <span th:text="${dischargeDate}"></span></td>
+			</tr>
+		</table>
+
+		<!-- DIAGNOSIS -->
+		<table class="section">
+			<tr>
+				<td colspan="4">
+					<hr />
+				</td>
+			</tr>
+			<tr>
+				<td class="label">Provisional Diagnosis:</td>
+				<td colspan="3" th:text="${provisionalDiagnosis}"></td>
+			</tr>
+
+			<tr>
+				<td class="label">Final Diagnosis:</td>
+				<td colspan="3" th:text="${finalDiagnosis}"></td>
+			</tr>
+
+			<tr>
+				<td class="label">Remarks:</td>
+				<td colspan="3" th:text="${remarks}"></td>
+			</tr>
+		</table>
+
+
+	</div>
+
+</body>
+
+</html>

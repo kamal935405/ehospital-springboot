@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<style>
+		@page {
+			margin: 36pt 36pt;
+		}
+
+		body {
+			font-family: "DejaVu Sans", Arial, sans-serif;
+			font-size: 12px;
+			color: #111;
+			margin: 0;
+			padding: 0;
+		}
+
+		/* ================= HEADER LAYOUT =============== */
+
+
+
+		.title-main {
+			font-size: 18px;
+			font-weight: bold;
+			margin: 0;
+			padding: 0;
+		}
+
+		.title-sub {
+			font-size: 14px;
+			margin-top: 3px;
+			margin: 0;
+			padding: 0;
+		}
+
+		/* RIGHT BLOCK - FIXED */
+		.right-block {
+			text-align: right;
+			flex-shrink: 0;
+			width: 30%;
+			min-width: 150px;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
+		}
+
+		.appointment-label {
+			font-size: 12px;
+			margin-bottom: 2px;
+			font-weight: bold;
+		}
+
+		.barcode-img {
+			height: 40px;
+			margin-bottom: 2px;
+			max-width: 100%;
+		}
+
+		.appointment-no {
+			font-size: 11px;
+			margin-bottom: 5px;
+			font-weight: bold;
+			word-break: break-all;
+		}
+
+		.qr-img {
+			width: 60px;
+			height: 60px;
+			flex-shrink: 0;
+		}
+
+		/* DIVIDER LINE BELOW HEADER */
+		.header-divider {
+			border: none;
+			border-top: 3px double #555;
+			border-bottom: 1px solid #aaa;
+			margin-top: 8px;
+			margin-bottom: 8px;
+			width: 100%;
+			clear: both;
+		}
+
+		/* ================= TABLE STYLING =============== */
+
+		.divider {
+			margin-top: 14px;
+			border-top: 3px double #666;
+			border-bottom: 1px solid #ccc;
+			padding: 8px 0;
+			text-align: center;
+			font-weight: bold;
+			font-size: 18px;
+		}
+
+		.main-table {
+			width: 100%;
+			border-collapse: collapse;
+			margin-top: 12px;
+			font-size: 12px;
+		}
+
+		.main-table th,
+		.main-table td {
+			border: 1px solid #bfbfbf;
+			padding: 8px 10px;
+			vertical-align: top;
+		}
+
+		.main-table th {
+			
+			text-align: left;
+			width: 25%;
+		}
+
+		.note {
+			font-weight: bold;
+			width: 12%;
+		}
+
+		.contact small {
+			color: #1e90ff;
+		}
+
+		/* Ensure proper printing */
+		@media print {
+			.header {
+				page-break-inside: avoid;
+			}
+
+			.left-block,
+			.right-block {
+				page-break-inside: avoid;
+			}
+		}
+		
+		  .watermark {
+			position: absolute;
+			top: 85%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 500px;
+			height: 500px;
+			opacity: 0.008 !important;
+			z-index: -1;
+			pointer-events: none;
+		}
+
+		.watermark img {
+			width: 100%;
+			height: auto;
+			filter: grayscale(100%) brightness(120%);
+		}
+	</style>
+</head>
+
+<body>
+	
+	<div class="watermark">
+		<img th:src="${watermarkLogo}" alt="AIIMS Watermark" />
+	</div>
+
+	<!-- ====================== HEADER ======================= -->
+
+	<div class="header" style="display: flex; align-items: center; padding: 20px 0;">
+
+	<!--	 AIIMS Logo 
+		<img th:src="${aiimsLogo}" alt="AIIMS Delhi Logo" style="width: 70px; height: 70px; object-fit: contain;" />-->
+
+		<!-- AIIMS Name -->
+		<!--<div style="font-size: 25px; font-weight: bold; text-align:center; color: #000;">
+			अखिल भारतीय आयुर्विज्ञान संस्थान, नई दिल्ली
+		</div>-->
+		
+		<div style="font-size: 25px; font-weight: bold;  text-align:center; color: #000;">
+			<div style="padding: 10px;"><img th:src="${aiimsLogo}" alt="AIIMS Logo" style="height: 70px; width: auto; "/></div>
+			
+			All India Institute of Medical Sciences, New Delhi
+		</div>
+		
+		
+		<div style="font-size: 20px; font-weight: bold; text-align:center; color: #000; margin-top: 10px;">
+			APPOINTMENT SLIP
+		</div>
+		
+		
+		<div style="text-align: left; margin-top: 30px;">
+			<div class="appointment-label" th:text="'Appointment No. ' + ${appointmentNumber}"></div>
+			<img th:src="'data:image/png;base64,' + ${barcodeBase64}" alt="barcode" class="barcode-img" />	
+		</div>
+		
+		<div style="text-align: right; margin-top: -60px;">
+			
+			<img th:src="'data:image/png;base64,' + ${qrBase64}" alt="qr" class="qr-img" />
+			
+			
+		</div>
+
+	</div>
+
+
+
+	<hr class="header-divider" />
+
+	<!-- ==================== DEPARTMENT LINE ================== -->
+
+	<div class="divider">
+		Department Name : <span th:text="${departmentName}"></span>
+	</div>
+
+	<!-- ====================== CONTENT TABLE ======================= -->
+
+	<table class="main-table">
+		<tr>
+			<th>Appointment No.</th>
+			<td th:utext="${appointmentNumber}" style="font-weight:bold;"></td>
+			<th>Appointment Date</th>
+			<td th:text="${appointmentDateFormatted}"></td>
+		</tr>
+
+		<tr>
+			<th>Patient Name</th>
+			<td colspan="3" th:text="${patientName}"></td>
+		</tr>
+
+		<tr>
+			<th>Gender</th>
+			<td th:text="${gender}"></td>
+			<th>Age</th>
+			<td th:text="${age}"></td>
+		</tr>
+
+		<tr>
+			<th>Contact Details</th>
+			<td class="contact" th:utext="${contactHtml}"></td>
+			<th>Request Mode</th>
+			<td th:text="${requestMode}"></td>
+		</tr>
+
+		<tr>
+			<th>UHID</th>
+			<td th:text="${uhid}"></td>
+			<th>Request Date</th>
+			<td th:text="${requestDate}"></td>
+		</tr>
+
+		<tr>
+			<th>Reporting Place</th>
+			<td colspan="3" th:text="${reportingPlace}"></td>
+		</tr>
+
+		<tr>
+			<th class="note">Note **</th>
+			<td colspan="3">
+				Your appointment will be honored only after providing relevant referral
+				from primary department within or outside AIIMS
+			</td>
+		</tr>
+	</table>
+
+</body>
+
+</html>

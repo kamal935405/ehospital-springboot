@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+	<title>Patient Priscription</title>
+	<style>
+		@page {
+			size: A4;
+			margin: 0mm 2mm 0mm 2mm;
+			/* Top, Right, Bottom, Left */
+		}
+
+		@media print {
+			div.page-number {
+				opacity: 1 !important;
+			}
+		}
+
+		div.page-number {
+			opacity: 0;
+		}
+
+
+		body {
+			font-family: "Arial Unicode MS", Arial, sans-serif;
+			margin: 0;
+			padding: 0;
+			width: 210mm;
+			height: 297mm;
+			margin: 0 auto;
+			position: relative;
+		}
+
+		.header {
+			text-align: center;
+			margin-bottom: 5px;
+			padding-bottom: 5px;
+			border-bottom: 1px solid #000;
+		}
+
+		.hospital-name {
+			font-size: 20pt;
+			font-weight: bold;
+			margin: 0;
+		}
+
+		.department {
+			font-size: 16pt;
+			font-weight: bold;
+
+		}
+
+		.warning {
+			font-size: 8pt;
+			font-weight: bold;
+			margin: 3px 0;
+		}
+
+		.info-row {
+			display: flex;
+			justify-content: space-between;
+			font-size: 10pt;
+			margin: 3px 0;
+		}
+
+		.divider {
+			border-top: 1px solid #000;
+			margin: 5px 0;
+		}
+
+		.patient-info {
+			margin: 10px 0;
+		}
+
+		.footer {
+			position: absolute;
+			bottom: 10mm;
+			width: 100%;
+			text-align: center;
+			font-size: 9pt;
+			border-top: 1px solid #000;
+			padding-top: 5px;
+		}
+
+
+
+		.hindi-text {
+			font-family: "Mangal", "Arial Unicode MS", sans-serif;
+		}
+
+
+		.watermark {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 500px;
+			height: 500px;
+			opacity: 0.008 !important;
+			z-index: -1;
+			text-align: center;
+			pointer-events: none;
+			user-select: none;
+		}
+
+
+
+		.watermark-img {
+			width: 100%;
+			height: auto;
+			filter: grayscale(100%) brightness(120%);
+		}
+
+		.content {
+			position: relative;
+			z-index: 1;
+		}
+	</style>
+
+
+</head>
+
+<body>
+
+	<div class="watermark">
+		<img class="watermark-img" th:src="${watermarkLogo}" alt="AIIMS Watermark" />
+	</div>
+
+	<div class="content">
+		<table style="width: 100%; margin: 10px 0; padding: 10px 0;">
+			<tr>
+				<!-- Left Logo -->
+				<td style="width: 100px; text-align: left; vertical-align: middle; padding-left: 10px;">
+					<img th:src="${logoScr}" alt="AIIMS Logo" width="100" height="100" />
+				</td>
+
+				<!-- Center Text -->
+				<td style="text-align: center; vertical-align: middle;">
+					<div class="hospital-name">अ० भा० आ० सं० अस्पताल / A.I.I.M.S. HOSPITAL</div>
+					<div class="department">बहिरंग रोगी विभाग / Out Patient Department</div>
+					<div class="warning">अस्पताल के अन्दर धूम्रपान मना है। / SMOKING IS PROHIBITED IN HOSPITAL PREMISES
+					</div>
+				</td>
+
+				<!-- Right Logo -->
+				<td style="width: 100px; text-align: right; vertical-align: middle; padding-right: 10px;">
+					<img th:src="${swatchBharatLogo}" alt="Swachh Logo" width="100" height="100" />
+				</td>
+			</tr>
+		</table>
+
+
+		<!-- Patient Info Section -->
+		<table
+			style="width: 100%; font-size: 8pt; border-bottom: 1px solid #000;margin-bottom: 5px; padding-bottom: 5px; margin-top: 10px;  border-collapse: collapse;">
+			<tr>
+				<td><strong>Patient Name:</strong> <span th:text="${patientName}">---</span></td>
+				<td><strong>UHID:</strong> <span th:text="${uhid}">---</span></td>
+				<td><strong>Room No:</strong> <span th:text="${roomNo}">---</span></td>
+
+			</tr>
+			<tr>
+				<td><strong>Father's/Husband's Name:</strong> <span th:text="${fatherName}">---</span></td>
+				<td><strong>Department:</strong> <span th:text="${departmentName}">---</span></td>
+				<td><strong>Queue No:</strong> <span th:text="${queueNO}">---</span></td>
+
+
+			</tr>
+			<tr>
+				<td><strong>Age:</strong> <span th:text="${age}">---</span></td>
+				<td><strong>Dept. Reg No:</strong> <span th:text="${departmentNo}">---</span></td>
+				<td><strong>Unit :</strong> <span th:text="${unit}">---</span></td>
+			</tr>
+			<tr>
+				<td><strong>Gender:</strong> <span th:text="${gender}">---</span></td>
+				<td><strong>Mobile:</strong> <span th:text="${mobile}">---</span></td>
+				<td colspan="3"><strong>Consulting Doctor:</strong> <span th:text="${doctor}">---</span></td>
+
+			</tr>
+
+
+			<tr>
+			
+				<td ><strong>Address:</strong> <span th:text="${address}">---</span></td>
+				<td colspan="3">
+					<strong>Date:</strong> 17-11-2025
+				</td>
+			
+			</tr>
+		</table>
+
+
+
+		<!-- Prescription Section -->
+		<div style="margin: 20px 15px 10px 0;">
+			<h3 style="text-align: center; font-size: 14pt; text-decoration: underline;">Doctor's Observations</h3>
+
+			<!-- General Health -->
+			<div style="margin-top: 15px;">
+				<h4 style="font-size: 11pt; margin-bottom: 5px;">Consultation Notes</h4>
+				<div style="font-size: 10pt; border: 1px solid #ccc; padding: 8px;" th:text="${generalHealth}">---</div>
+			</div>
+
+			<!-- Symptoms -->
+			<div style="margin-top: 15px;">
+				<h4 style="font-size: 11pt; margin-bottom: 5px;">Diagnosis</h4>
+				<div style="font-size: 10pt; border: 1px solid #ccc; padding: 8px;" th:text="${symptoms}">---</div>
+			</div>
+
+
+		</div>
+
+
+		<!-- Medicines Section -->
+		<div style="margin-top: 20px; margin-right: 15px;">
+			<h3 style="text-align: center; font-size: 14pt; text-decoration: underline;">Prescribed Medications</h3>
+
+			<table style="
+		width: 100%;
+		font-size: 10pt;
+		border-collapse: collapse;
+		margin-top: 10px;
+		table-layout: fixed;
+		word-wrap: break-word;
+	" border="1">
+				<thead>
+					<tr>
+						<th style="padding: 6px; text-align: left; width: 10%;">Type</th>
+						<th style="padding: 6px; text-align: left; width: 30%;">Medicine Name</th>
+						<th style="padding: 6px; text-align: center; width: 10%;">Frequency/ Day</th>
+						
+						<th style="padding: 6px; text-align: center; width: 10%;">Duration</th>
+						<th style="padding: 6px; text-align: left; width: 30%;">Advise</th>
+					</tr>
+				</thead>
+
+				<tbody>
+					<tr th:each="med : ${medicineList}">
+						<td style="padding: 6px;" th:text="${med.medicineType}">Tab</td>
+						<td style="padding: 6px;" th:text="${med.medicineName}">Paracetamol</td>
+						<td style="padding: 6px; text-align: center;" th:text="${med.medicinePerDay}">3</td>
+						<td style="padding: 6px; text-align: center;" th:text="${med.medicineDurationUnit}">week</td>
+						<td style="padding: 6px;" th:text="${med.medicineAdvice}">Take 1 tablet every 6 hours</td>
+					</tr>
+				</tbody>
+
+			</table>
+		</div>
+
+		<div style="margin-top: 20px; margin-right: 15px;">
+
+			<table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+				<thead>
+					<tr>
+						<th style="padding: 6px; text-align: left; border: 1px solid #000;">
+							Test Name
+						</th>
+					</tr>
+				</thead>
+
+				<tbody>
+					<tr>
+						<td style="padding: 6px; border: 1px solid #000;">
+							Blood Test
+						</td>
+					</tr>
+					<tr>
+						<td style="padding: 6px; border: 1px solid #000;">
+							Urine Test
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+		</div>
+
+
+
+		<!-- Advise Section -->
+		<div style="margin: 25px 15px 10px 0;">
+			<h4 style="font-size: 12pt; margin-bottom: 5px;">Advise</h4>
+			<div style="font-size: 10pt; border: 1px solid #000; padding: 8px;" th:text="${advice}">
+				---
+			</div>
+		</div>
+		
+		<div style="margin-top: 10px; text-align: right; margin-right: 40px;">
+            <img th:src="${doctorSignature}" alt="Doctor Signature"
+                 style="width: 150px; height: auto; display: block; margin-left: auto;" />
+                 
+                 
+            <div style="font-size: 10pt; font-weight: bold; margin-top: 5px;">
+                Dr. Bindu <br></br>
+                MBBS, MD (Medicine)
+            </div>
+        </div>
+
+
+
+	</div>
+
+
+
+
+	<!-- Footer Section -->
+	<div style="
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    border-top: 1px solid #000;
+    padding-top: 5px;
+    background: white;
+">
+		<table style="width: 100%;">
+			<tr>
+				<!-- Left Logo -->
+				<td style="width: 100px; text-align: left;">
+					<img th:src="${leftFooterLogo}" alt="Left Logo" width="90" height="90" />
+				</td>
+
+				<!-- Center Text -->
+				<td style="text-align: center; font-size: 10pt;">
+					<div><strong>CLEAN AND GREEN AIIMS / एम्स का यही संकल्प, स्वच्छता से काया कल्प</strong></div>
+					<div><strong>अंगदान जीवन का बहुमूल्य उपहार / ORGAN DONATION - A GIFT OF LIFE</strong></div>
+					<div><strong>O.R.B.O., AIIMS, 26588360, 26593444, www.orbo.org | Helpline - 1060 (24 hrs
+							service)</strong></div>
+				</td>
+
+				<!-- Right Logo -->
+				<td style="width: 100px; text-align: right;">
+					<img th:src="${rightFooterLogo}" alt="Right Logo" width="90" height="90" />
+				</td>
+			</tr>
+		</table>
+	</div>
+
+
+</body>
+
+
+</html>

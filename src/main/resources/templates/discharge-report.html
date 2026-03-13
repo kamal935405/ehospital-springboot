@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Discharge Report</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			font-size: 12px;
+			line-height: 1.5;
+		}
+
+		.header {
+			text-align: center;
+			margin-bottom: 20px;
+		}
+
+		.logo {
+			height: 80px;
+		}
+
+		.patient-info {
+			width: 100%;
+			border-collapse: collapse;
+			margin-bottom: 20px;
+		}
+
+		.patient-info td {
+			padding: 5px;
+			border: 1px solid #ddd;
+		}
+
+		.footer {
+			margin-top: 50px;
+			text-align: right;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="header">
+		<img th:if="${isPrintLogo}" th:src="${logoScr}" class="logo" alt="Hospital Logo" />
+		<h1 th:text="${templateHeader}">Hospital Discharge Report</h1>
+		<h2 th:text="${templateSubheader}">Department Name</h2>
+	</div>
+
+	<table class="patient-info">
+		<tr>
+			<td><strong>Patient Name:</strong></td>
+			<td th:text="${patientName}">John Doe</td>
+			<td><strong>Cr No :</strong></td>
+			<td th:text="${ipdAdmissionIdByGroup}"></td>
+		</tr>
+
+
+		<tr>
+			<td><strong>UHID:</strong></td>
+			<td th:text="${regNo}">123456</td>
+			<td><strong>Bed No:</strong></td>
+			<td th:text="${regNo}">123456</td>
+		</tr>
+
+
+		<tr>
+			<td><strong>Age/Sex:</strong></td>
+			<td th:text="|${patientAge}/${sexName}|">35/M</td>
+			<td><strong>Department:</strong></td>
+			<td th:text="${deptName}">Cardiology</td>
+		</tr>
+		<tr>
+			<td><strong>Date of Admission:</strong></td>
+			<td th:text="${#dates.format(admissionDate, 'dd-MMM-yyyy')}">01-Jan-2023</td>
+			<td><strong>Discharge Summary Preparation Date:</strong></td>
+			<td th:text="${#dates.format(dischargeTime, 'dd-MMM-yyyy')}">10-Jan-2023</td>
+		</tr>
+		<tr>
+			<td><strong>Ward:</strong></td>
+			<td th:text="${wardName}">Ward A</td>
+			<td><strong>Unit:</strong></td>
+			<td th:text="${unitName}">Unit 1</td>
+		</tr>
+		<tr>
+			<td><strong>Doctor:</strong></td>
+			<td th:text="${disMoName}">Dr. Smith</td>
+			<td><strong>Discharge Type:</strong></td>
+			<td th:text="${releaseCause}">Routine</td>
+		</tr>
+
+
+
+	</table>
+
+	<!-- Add more sections as needed -->
+
+	<div th:utext="${templateHtml}"></div>
+
+
+
+	<div class="footer">
+		<table width="98%" cellpadding="1">
+			<tr>
+				<!-- Left side (Signature Section) -->
+				<td align="left" style="width: 50%">
+					<table border="0" cellpadding="1" cellspacing="1">
+						<tr>
+							<td align="left" valign="middle">&#160;</td>
+						</tr>
+						<tr>
+							<td align="right" valign="middle"><strong>
+									<span class="style9"></span>
+								</strong></td>
+						</tr>
+						<tr>
+							<td align="right" valign="middle">
+								<span class="style9">
+									<strong>Signature Of Senior Resident/Consultant</strong>
+								</span>
+							</td>
+
+						</tr>
+						<tr>
+							<td align="left" valign="middle">&#160;</td>
+						</tr>
+					</table>
+				</td>
+
+				<!-- Right side (Prepared by & Date) -->
+				<td align="right" colspan="4" style="width: 50%">
+					<table width="250px" border="0" cellpadding="1" cellspacing="1">
+						<tr>
+							<td align="left" valign="middle">
+								<span class="style9">
+									<strong>Prepared By:</strong> <span th:text="${userIdNotify}"></span>
+								</span>
+							</td>
+						</tr>
+
+						<tr>
+							<!--<td align="left" valign="middle" class="style2">
+                        <strong>Date &amp; Time:</strong>
+                        <span th:text="${#temporals.format(todayDate, 'dd-MMM-yyyy HH:mm')}"></span>
+                    </td>-->
+						</tr>
+					</table>
+				</td>
+			</tr>
+
+			<!-- Footer Text Section -->
+			<tr>
+				<td colspan="5" align="left" valign="middle">
+					<span th:text="${templateFooter}"></span>
+				</td>
+			</tr>
+		</table>
+	</div>
+</body>
+
+</html>
